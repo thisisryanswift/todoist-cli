@@ -146,6 +146,108 @@ SCHEMA = {
         {
             "type": "function",
             "function": {
+                "name": "sections-list",
+                "description": "List all sections, optionally filtered by project.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "project_id": {
+                            "description": "Filter by project ID.",
+                            "type": "string",
+                        },
+                    },
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "sections-get",
+                "description": "Get a single section by its ID.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "section_id": {
+                            "description": "The ID of the section to retrieve.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["section_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "sections-create",
+                "description": "Create a new section.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "description": "The name of the section.",
+                            "type": "string",
+                        },
+                        "project_id": {
+                            "description": "Project ID.",
+                            "type": "string",
+                        },
+                        "order": {
+                            "description": "Section order.",
+                            "type": "integer",
+                        },
+                    },
+                    "required": ["name", "project_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "sections-update",
+                "description": "Update an existing section.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "section_id": {
+                            "description": "The ID of the section to update.",
+                            "type": "string",
+                        },
+                        "name": {"description": "New section name.", "type": "string"},
+                        "order": {
+                            "description": "New section order.",
+                            "type": "integer",
+                        },
+                    },
+                    "required": ["section_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "sections-delete",
+                "description": "Delete a section.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "section_id": {
+                            "description": "The ID of the section to delete.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["section_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "tasks-list",
                 "description": "List all active tasks, with optional filters.",
                 "parameters": {
