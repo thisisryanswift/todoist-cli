@@ -7,7 +7,7 @@ from rich import print
 
 from todoist_cli.auth.client import get_client, TodoistClient
 from todoist_cli.utils.output import output_error, output_success
-from todoist_cli.commands import tasks, projects, sections
+from todoist_cli.commands import tasks, projects, sections, comments
 
 # Main app
 app = typer.Typer(
@@ -50,6 +50,7 @@ def schema():
 app.add_typer(tasks.app, name="tasks")
 app.add_typer(projects.app, name="projects")
 app.add_typer(sections.sections_app, name="sections")
+app.add_typer(comments.comments_app, name="comments")
 
 
 @app.command(hidden=True)  # Hidden so it doesn't appear in main help

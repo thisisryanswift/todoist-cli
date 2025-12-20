@@ -248,6 +248,111 @@ SCHEMA = {
         {
             "type": "function",
             "function": {
+                "name": "comments-list",
+                "description": "List all comments, optionally filtered by project or task.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "project_id": {
+                            "description": "Filter by project ID.",
+                            "type": "string",
+                        },
+                        "task_id": {
+                            "description": "Filter by task ID.",
+                            "type": "string",
+                        },
+                    },
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "comments-get",
+                "description": "Get a single comment by its ID.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "comment_id": {
+                            "description": "The ID of the comment to retrieve.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["comment_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "comments-create",
+                "description": "Create a new comment.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "content": {
+                            "description": "The comment content.",
+                            "type": "string",
+                        },
+                        "task_id": {
+                            "description": "Task ID to comment on.",
+                            "type": "string",
+                        },
+                        "project_id": {
+                            "description": "Project ID to comment on.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["content"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "comments-update",
+                "description": "Update an existing comment.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "comment_id": {
+                            "description": "The ID of the comment to update.",
+                            "type": "string",
+                        },
+                        "content": {
+                            "description": "New comment content.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["comment_id", "content"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "comments-delete",
+                "description": "Delete a comment.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "comment_id": {
+                            "description": "The ID of the comment to delete.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["comment_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "tasks-list",
                 "description": "List all active tasks, with optional filters.",
                 "parameters": {
