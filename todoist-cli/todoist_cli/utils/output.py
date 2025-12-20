@@ -2,6 +2,11 @@ import json
 import sys
 from typing import Any, Dict
 
+# NOTE: We explicitly use Python's built-in print, not rich.print,
+# to ensure our JSON output is never decorated with ANSI color codes.
+# This is critical for machine-readability.
+import builtins
+
 from pydantic import BaseModel
 
 
@@ -29,7 +34,7 @@ def output_success(data: Any, message: str | None = None):
     """
     response = CLIResponse(data=data, message=message)
     json_output = response.model_dump(exclude_none=True, by_alias=True)
-    print(json.dumps(json_output, indent=None))
+    builtins.print(json.dumps(json_output, indent=None))
     sys.exit(0)
 
 
@@ -47,7 +52,7 @@ def output_error(
     error_response = CLIError(error=error_message, details=details)
     # We want the raw object, not the full CLIResponse wrapper
     json_output = error_response.model_dump(exclude_none=True, by_alias=True)
-    print(json.dumps(json_output, indent=None), file=sys.stdout)
+    builtins.print(json.dumps(json_output, indent=None), file=sys.stdout)
     sys.exit(exit_code)
 
 

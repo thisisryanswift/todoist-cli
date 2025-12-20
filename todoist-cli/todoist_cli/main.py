@@ -7,6 +7,7 @@ from rich import print
 
 from todoist_cli.auth.client import get_client, TodoistClient
 from todoist_cli.utils.output import output_error, output_success
+from todoist_cli.commands import tasks
 
 # Main app
 app = typer.Typer(
@@ -40,13 +41,13 @@ def version():
 @app.command()
 def schema():
     """Outputs the full CLI capability as an OpenAI/Claude compatible JSON schema."""
-    # This is a placeholder. We will implement this in the Introspection module.
-    output_error(
-        "Schema command is not yet implemented.",
-        {
-            "next_step": "Implement the Introspection task (bd-2025-12-20-todoist-cli-uzf.9)"
-        },
-    )
+    from .introspection import SCHEMA
+
+    output_success(SCHEMA)
+
+
+# Add sub-apps
+app.add_typer(tasks.app, name="tasks")
 
 
 @app.command(hidden=True)  # Hidden so it doesn't appear in main help

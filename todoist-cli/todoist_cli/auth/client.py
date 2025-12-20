@@ -33,6 +33,10 @@ class TodoistClient:
 
     def get_token(self) -> str:
         """Returns the token used for authentication (masked)."""
+        # NOTE: We access the private _token attribute. The official SDK does not
+        # expose the token publicly. This is a calculated risk to provide a
+        # token preview function. This implementation should be monitored
+        # for breaking changes in future versions of todoist-api-python.
         return self.client._token[:5] + "..." if len(self.client._token) > 5 else "..."
 
 
