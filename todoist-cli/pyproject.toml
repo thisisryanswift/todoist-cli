@@ -1,0 +1,15 @@
+[project]
+name = "todoist-cli"
+version = "0.1.0"
+description = "An Agent-First CLI for Todoist, optimized for machine readability and AI use."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.12.5",
+    "todoist-api-python>=3.1.0",
+    "typer>=0.20.1",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+todoist = "todoist_cli.main:app"

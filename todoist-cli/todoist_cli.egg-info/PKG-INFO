@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: todoist-cli
+Version: 0.1.0
+Summary: An Agent-First CLI for Todoist, optimized for machine readability and AI use.
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.12.5
+Requires-Dist: todoist-api-python>=3.1.0
+Requires-Dist: typer>=0.20.1
+Requires-Dist: rich>=13.0.0
