@@ -353,6 +353,103 @@ SCHEMA = {
         {
             "type": "function",
             "function": {
+                "name": "labels-list",
+                "description": "List all labels.",
+                "parameters": {"type": "object", "properties": {}, "type": "object"},
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "labels-get",
+                "description": "Get a single label by its ID.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "label_id": {
+                            "description": "The ID of the label to retrieve.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["label_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "labels-create",
+                "description": "Create a new label.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "description": "The name of the label.",
+                            "type": "string",
+                        },
+                        "color": {
+                            "description": "The color of the label (hex code).",
+                            "type": "string",
+                        },
+                        "item_order": {
+                            "description": "The order of the label.",
+                            "type": "integer",
+                        },
+                    },
+                    "required": ["name"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "labels-update",
+                "description": "Update an existing label.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "label_id": {
+                            "description": "The ID of the label to update.",
+                            "type": "string",
+                        },
+                        "name": {"description": "New label name.", "type": "string"},
+                        "color": {
+                            "description": "New color of the label (hex code).",
+                            "type": "string",
+                        },
+                        "item_order": {
+                            "description": "New order of the label.",
+                            "type": "integer",
+                        },
+                    },
+                    "required": ["label_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "labels-delete",
+                "description": "Delete a label.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "label_id": {
+                            "description": "The ID of the label to delete.",
+                            "type": "string",
+                        },
+                    },
+                    "required": ["label_id"],
+                    "type": "object",
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "tasks-list",
                 "description": "List all active tasks, with optional filters.",
                 "parameters": {
