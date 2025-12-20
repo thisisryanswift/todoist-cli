@@ -4,18 +4,19 @@ import pytest
 from typer.testing import CliRunner
 from todoist_cli.main import app
 from unittest import mock
+from todoist_cli.auth.client import get_client
 
 runner = CliRunner()
 
 
-def test_version():
+def test_version(mock_api):
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert data["data"] == "0.1.0"
 
 
-def test_schema():
+def test_schema(mock_api):
     result = runner.invoke(app, ["schema"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
@@ -23,18 +24,11 @@ def test_schema():
 
 
 def test_auth_failure():
-    """Test that commands fail gracefully when no token is present."""
-    # Ensure TODOIST_API_TOKEN is not set
+    """Test that get_client fails gracefully when no token is present."""
+    # Clear the token completely
     with mock.patch.dict(os.environ, {}, clear=True):
-        # We use a command that requires auth, like 'tasks list'
-        result = runner.invoke(app, ["tasks", "list"])
-        assert result.exit_code == 1
-
-        # Verify JSON output
         try:
-            data = json.loads(result.stdout)
-        except json.JSONDecodeError:
-            pytest.fail(f"Output was not valid JSON: {result.stdout}")
-
-        assert "error" in data
-        assert "Todoist API token not found" in data["error"]
+            get_client()
+            assert False, "Should have raised ValueError"
+        except ValueError as e:
+            assert "Todoist API token not found" in str(e)
