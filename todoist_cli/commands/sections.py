@@ -27,8 +27,7 @@ def list_sections(
             sections = client.client.get_sections(project_id=project_id)
         else:
             sections = client.client.get_sections()
-        sections_data = [section.__dict__ for section in sections]
-        output_success(sections_data)
+        output_success(sections)
     except Exception as e:
         output_error(str(e))
 
@@ -44,7 +43,7 @@ def get_section(section_id: str = typer.Argument(..., help="The ID of the sectio
 
     try:
         section = client.client.get_section(section_id)
-        output_success(section.__dict__)
+        output_success(section)
     except Exception as e:
         output_error(str(e))
 
@@ -66,7 +65,7 @@ def create_section(
         result = client.client.add_section(
             name=name, project_id=project_id, order=order
         )
-        output_success(result.__dict__)
+        output_success(result)
     except Exception as e:
         output_error(str(e))
 
@@ -94,7 +93,7 @@ def update_section(
             update_args["order"] = order
 
         result = client.client.update_section(section_id, **update_args)
-        output_success(result.__dict__)
+        output_success(result)
     except Exception as e:
         output_error(str(e))
 

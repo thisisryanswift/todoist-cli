@@ -53,8 +53,9 @@ def test_update_section(mock_api):
 
     result = runner.invoke(app, ["sections", "update", "123", "--name", "Updated"])
 
-    # This should fail due to CLI code trying to convert boolean to dict
-    assert result.exit_code != 0
+    assert result.exit_code == 0
+    data = json.loads(result.stdout)
+    assert data["data"] is True
 
 
 def test_delete_section(mock_api):

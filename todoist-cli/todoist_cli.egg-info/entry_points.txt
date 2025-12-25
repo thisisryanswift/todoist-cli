@@ -1,2 +1,0 @@
-[console_scripts]
-todoist = todoist_cli.main:app

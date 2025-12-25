@@ -49,14 +49,16 @@ def test_create_task(mock_api):
 
 def test_update_task(mock_api):
     # According to the SDK docs, update_task returns a boolean, not a Task object
-    # The CLI tries to call ._dict on this boolean, which will fail
+    # Previously the CLI would try to call .__dict__ on this boolean and fail.
+    # Now it handles it gracefully via _sanitize.
     mock_api.update_task = MagicMock(return_value=True)
 
     result = runner.invoke(app, ["tasks", "update", "123", "--content", "Updated"])
 
-    # This should fail due to the bug in the CLI code
-    assert result.exit_code != 0
+    assert result.exit_code == 0
     mock_api.update_task.assert_called_once()
+    data = json.loads(result.stdout)
+    assert data["data"] is True
 
 
 def test_close_task(mock_api):
@@ -86,3 +88,17 @@ def test_delete_task(mock_api):
 
     assert result.exit_code == 0
     mock_api.delete_task.assert_called_once_with(task_id="123")
+
+
+def test_list_tasks_with_filter(mock_api):
+    """Test that filter parameter uses filter_tasks method."""
+    mock_task = MagicMock()
+    mock_task.__dict__ = {"id": "123", "content": "Test task"}
+    mock_api.filter_tasks = MagicMock(return_value=iter([[mock_task]]))
+
+    result = runner.invoke(app, ["tasks", "list", "--filter", "today"])
+
+    assert result.exit_code == 0
+    data = json.loads(result.stdout)
+    assert "data" in data
+    mock_api.filter_tasks.assert_called_once_with(query="today")

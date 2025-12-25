@@ -22,8 +22,7 @@ def list_labels():
 
     try:
         labels = client.client.get_labels()
-        labels_data = [label.__dict__ for label in labels]
-        output_success(labels_data)
+        output_success(labels)
     except Exception as e:
         output_error(str(e))
 
@@ -39,7 +38,7 @@ def get_label(label_id: str = typer.Argument(..., help="The ID of the label.")):
 
     try:
         label = client.client.get_label(label_id)
-        output_success(label.__dict__)
+        output_success(label)
     except Exception as e:
         output_error(str(e))
 
@@ -63,7 +62,7 @@ def create_label(
 
     try:
         result = client.client.add_label(name=name, color=color, item_order=item_order)
-        output_success(result.__dict__)
+        output_success(result)
     except Exception as e:
         output_error(str(e))
 
@@ -96,7 +95,7 @@ def update_label(
             update_args["item_order"] = item_order
 
         result = client.client.update_label(label_id, **update_args)
-        output_success(result.__dict__)
+        output_success(result)
     except Exception as e:
         output_error(str(e))
 

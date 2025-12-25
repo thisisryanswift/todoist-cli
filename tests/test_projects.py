@@ -62,13 +62,14 @@ def test_create_project_with_parent(mock_api):
 
 
 def test_update_project(mock_api):
-    # The SDK returns a boolean for update, but CLI expects an object
+    # The SDK returns a boolean for update, now handled gracefully
     mock_api.update_project = MagicMock(return_value=True)
 
     result = runner.invoke(app, ["projects", "update", "123", "--name", "Updated Work"])
 
-    # This should fail due to CLI code trying to convert boolean to dict
-    assert result.exit_code != 0
+    assert result.exit_code == 0
+    data = json.loads(result.stdout)
+    assert data["data"] is True
 
 
 def test_archive_project(mock_api):

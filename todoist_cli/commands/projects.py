@@ -16,11 +16,6 @@ app = typer.Typer(
 )
 
 
-def _convert_project_to_dict(project_obj) -> Dict[str, Any]:
-    """Converts a project object from the SDK to a dictionary for JSON serialization."""
-    return project_obj.__dict__
-
-
 def _get_client_or_error():
     """Helper to get client and handle auth errors in a standard way."""
     try:
@@ -29,8 +24,8 @@ def _get_client_or_error():
         output_error(str(e))
 
 
-@app.command()
-def list():
+@app.command(name="list")
+def list_projects():
     """List all projects."""
     client = _get_client_or_error()
     if not client:
@@ -38,7 +33,7 @@ def list():
 
     try:
         projects = client.client.get_projects()
-        output_success([_convert_project_to_dict(p) for p in projects])
+        output_success(projects)
     except Exception as e:
         output_error(str(e))
 
@@ -52,7 +47,7 @@ def get(project_id: str):
 
     try:
         project = client.client.get_project(project_id)
-        output_success(_convert_project_to_dict(project))
+        output_success(project)
     except Exception as e:
         if "not found" in str(e).lower():
             output_error(f"Project with ID '{project_id}' not found.")
@@ -76,14 +71,8 @@ def create(
         return
 
     try:
-        params = {"name": name}
-        if color:
-            params["color"] = color
-        if parent_id:
-            params["parent_id"] = parent_id
-
-        project = client.client.add_project(**params)
-        output_success(_convert_project_to_dict(project))
+        project = client.client.add_project(name=name, color=color, parent_id=parent_id)
+        output_success(project)
     except Exception as e:
         output_error(str(e))
 
@@ -120,7 +109,7 @@ def update(
             return
 
         project = client.client.update_project(project_id=project_id, **params)
-        output_success(_convert_project_to_dict(project))
+        output_success(project)
     except Exception as e:
         if "not found" in str(e).lower():
             output_error(f"Project with ID '{project_id}' not found.")

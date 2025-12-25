@@ -34,8 +34,7 @@ def list_comments(
             comments = client.client.get_comments(project_id=project_id)
         else:
             comments = client.client.get_comments(task_id=task_id)
-        comments_data = [comment.__dict__ for comment in comments]
-        output_success(comments_data)
+        output_success(comments)
     except Exception as e:
         output_error(str(e))
 
@@ -51,7 +50,7 @@ def get_comment(comment_id: str = typer.Argument(..., help="The ID of the commen
 
     try:
         comment = client.client.get_comment(comment_id)
-        output_success(comment.__dict__)
+        output_success(comment)
     except Exception as e:
         output_error(str(e))
 
@@ -82,7 +81,7 @@ def create_comment(
             result = client.client.add_comment(task_id=task_id, content=content)
         else:
             result = client.client.add_comment(project_id=project_id, content=content)
-        output_success(result.__dict__)
+        output_success(result)
     except Exception as e:
         output_error(str(e))
 
@@ -107,7 +106,7 @@ def update_comment(
 
     try:
         result = client.client.update_comment(comment_id, content=content)
-        output_success(result.__dict__)
+        output_success(result)
     except Exception as e:
         output_error(str(e))
 

@@ -1,4 +1,0 @@
-pydantic>=2.12.5
-todoist-api-python>=3.1.0
-typer>=0.20.1
-rich>=13.0.0

@@ -53,8 +53,9 @@ def test_update_label(mock_api):
 
     result = runner.invoke(app, ["labels", "update", "123", "--name", "updated"])
 
-    # This should fail due to CLI code trying to convert boolean to dict
-    assert result.exit_code != 0
+    assert result.exit_code == 0
+    data = json.loads(result.stdout)
+    assert data["data"] is True
 
 
 def test_delete_label(mock_api):
@@ -64,3 +65,63 @@ def test_delete_label(mock_api):
 
     assert result.exit_code == 0
     mock_api.delete_label.assert_called_once_with("123")
+
+
+def test_labels_update_name(mock_api):
+    """Test update a label name."""
+    mock_label = MagicMock()
+    mock_label.__dict__ = {"id": "123", "name": "Updated Label"}
+    mock_api.update_label = MagicMock(return_value=mock_label)
+
+    result = runner.invoke(app, ["labels", "update", "123", "--name", "Updated Label"])
+
+    assert result.exit_code == 0
+    mock_api.update_label.assert_called_once_with("123", name="Updated Label")
+
+
+def test_labels_update_all_fields(mock_api):
+    """Test update a label with all optional fields."""
+    mock_label = MagicMock()
+    mock_label.__dict__ = {
+        "id": "123",
+        "name": "Updated Label",
+        "color": "blue",
+        "item_order": 1,
+    }
+    mock_api.update_label = MagicMock(return_value=mock_label)
+
+    result = runner.invoke(
+        app,
+        [
+            "labels",
+            "update",
+            "123",
+            "--name",
+            "Updated Label",
+            "--color",
+            "blue",
+            "--order",
+            "1",
+        ],
+    )
+
+    assert result.exit_code == 0
+    mock_api.update_label.assert_called_once_with(
+        "123", name="Updated Label", color="blue", item_order=1
+    )
+
+
+def test_labels_create_with_color(mock_api):
+    """Test create a label with color."""
+    mock_label = MagicMock()
+    mock_label.__dict__ = {"id": "123", "name": "Test Label", "color": "red"}
+    mock_api.add_label = MagicMock(return_value=mock_label)
+
+    result = runner.invoke(
+        app, ["labels", "create", "--name", "Test Label", "--color", "red"]
+    )
+
+    assert result.exit_code == 0
+    mock_api.add_label.assert_called_once_with(
+        name="Test Label", color="red", item_order=None
+    )
